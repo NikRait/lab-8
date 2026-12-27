@@ -1,9 +1,44 @@
-from math import sin
+"""Меню самостоятельной работы: геометрия и степень."""
+
+from geometry import area_of_circle, rect_area_sides, trian_area_height
 from power import power
-from geometry import trian_area_height, trian_area_sides, rect_area_angle, rect_area_sides, area_of_circle
 
 
-print(f"2^10: {power(2, 10)}")
+def main() -> None:
+    """Запускает меню и обрабатывает ошибки ввода."""
+    while True:
+        print("\n1. Круг  2. Прямоугольник  3. Треугольник  4. Степень  0. Выход")
+        try:
+            choice = input("Пункт: ").strip()
+            if choice == "0":
+                return
+            if choice == "1":
+                radius = float(input("Радиус: "))
+                precision = input("Знаков для π (Enter — 15): ").strip()
+                if precision:
+                    area = area_of_circle(radius, int(precision))
+                else:
+                    area = area_of_circle(radius)
+                print(f"Площадь круга: {area}")
+            elif choice == "2":
+                width = float(input("Ширина: "))
+                height = float(input("Высота: "))
+                print(f"Площадь прямоугольника: {rect_area_sides(width, height)}")
+            elif choice == "3":
+                side = float(input("Основание: "))
+                height = float(input("Высота: "))
+                print(f"Площадь треугольника: {trian_area_height(height, side)}")
+            elif choice == "4":
+                base = float(input("Основание степени: "))
+                exp = int(input("Показатель: "))
+                print(f"Результат: {power(base, exp)}")
+            else:
+                print("Нет такого пункта.")
+        except EOFError:
+            return
+        except (ValueError, ArithmeticError) as error:
+            print(f"Ошибка: {error}")
 
-print(f"Area of trinagle: {trian_area_height(4, 7)}, Sides area triangle: {trian_area_sides(10, 11, 45)},\
-    Rectangel area: {rect_area_sides(10, 20)}, rectanle through angle: {rect_area_angle(10, 20, 90)}, circle area: {area_of_circle(10)}")
+
+if __name__ == "__main__":
+    main()
